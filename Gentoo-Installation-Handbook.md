@@ -103,9 +103,9 @@ mkfs.fat 4.1 (2017-01-24)
 livecd ~# mkfs.vfat -F32 -n "BOOT" /dev/nvme0n1p2
 mkfs.fat 4.1 (2017-01-24)
 
-livecd ~# mkswap -L "swap" /dev/nvme0n1p3/
+livecd ~# mkswap -L "swap" /dev/nvme0n1p3
 
-livecd ~# mkfs.ext4 -L "root" /dev/nvme0n1p4/</pre>
+livecd ~# mkfs.ext4 -L "root" /dev/nvme0n1p4</pre>
 
 ### Mounting Filesystems ###
 
@@ -296,15 +296,15 @@ Before doing this compiles, I have to either mask perl or update it because git 
 
 **Masking perl:**
 
-<code>(chroot) livecd # echo ">dev-lang/perl-5.34" > /etc/portage/package.mask/perl"</code>
+<code>(chroot) livecd # echo ">dev-lang/perl-5.34" > /etc/portage/package.mask/perl </code>
 
 **Emerging the packages:**
 
-<code>(chroot) livecd # emerge vim htop dev-vcs/git eselect-repository ntfs3 </code>
+<code>(chroot) livecd # emerge vim htop dev-vcs/git eselect-repository ntfs3g </code>
 
 Now with git installed we can switch Portage to git. Edit the following file to match it:
 
-<pre>(chroot) livecd # vim /etc/portage/repos.conf/gentoo.conf/
+<pre>(chroot) livecd # vim /etc/portage/repos.conf/gentoo.conf
 ...
 
 [DEFAULT]
@@ -334,7 +334,7 @@ Now we sync it with:
 ### 5.Creating mount locations for other disks & adding a user ###
 Creating a user now? Are you absolutely insane? Well, there is a method for my madness. I will edit the fstab to be able to use RAM as a portage TMPDIR, so while I'm at it why not also include my other disks that I want on it? And for doing that, I need to create the mount points on the /media/user/ folder. So getting started:
 
-<code>(chroot) livecd # useradd -m -G audio,cdrom,floppy,games,portage,usb,video,wheel -s /bin/bash gui</code>
+<code>(chroot) livecd # useradd -m -G audio,cdrom,floppy,portage,usb,video,wheel -s /bin/bash gui</code>
 
 <code>(chroot) livecd # passwd gui </code>
 
@@ -551,7 +551,7 @@ But, it can also be a nice learning process on how your system works and how it 
 
 <pre>
 (chroot) livecd # cd /usr/src/linux
-(chroot) livecd /usr/srlinux/ # make menuconfig
+(chroot) livecd /usr/src/linux/ # make menuconfig
 </pre>
 
 To actually compile it, where jX is the amount of jobs:
