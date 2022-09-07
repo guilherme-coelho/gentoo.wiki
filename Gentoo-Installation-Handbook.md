@@ -1,7 +1,7 @@
 ## Installation ##
 This setup will achieve a Gentoo Machine compiled with PGO, LTO and Graphite. It uses UEFI, OpenRC, Grub and a manually configurated Kernel with initrams provided by Dracut.
 Also, it is recommended to use a LiveGUI to ease things up. I came up with the idea of creating this page because I constantly found myself having to open multiple guides and pages to achieve this setup. So I decided to make a page centralizing everything, this is the result.
-By no means this should be a solution for all and it doesn't go in depth enough if you are a new Gentoo user. So if you are a bit experienced with how portage manage things, you should be able to change things to your linking. 
+By no means this should be a solution for all and it doesn't go in depth enough on how the commands work and what each config does, so I wouldn't recommend following this if it is your first Gentoo install.
 
 The steps are:
 1. Preparing Disks
