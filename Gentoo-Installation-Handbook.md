@@ -772,4 +772,4 @@ So for this, let's do:
 
 <code> (chroot) livecd # emerge --ask pulseaudio thunar firefox </code>
 
-And this should be it! Hope this page was useful for you, and there is more to come. The next steps I will add will be creating the ~/.xinitrc and also the ~/.xprofile.
+And this should be it! Hope this page was useful for you, and there is more to come. The next steps I will add will be compiling DVKD and VKD3D with cross-dev on Gentoo to use them with Wine. 
