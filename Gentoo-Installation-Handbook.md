@@ -568,6 +568,13 @@ To actually compile it, where jX is the amount of jobs:
 (chroot) livecd # dracut --hostonly --kver 5.19.6-gentoo
 </pre>
 
+If you want to manually build the kernel and use genkernel only for the initramfs:
+
+<pre>
+(chroot) livecd # emerge --ask sys-kernel/genkernel
+(chroot) livecd # genkernel --install --kernel-config=/usr/src/linux/.config initramfs
+</pre>
+
 ### 12. Emerging and configuring GRUB ###
 
 Things are almost done! We just need a bootloader and sorting a few services to start at boot.
